@@ -39,7 +39,7 @@ vim.pack.add({
 
 	--- treesitter
 	-- { src = "nvim-treesitter/nvim-treesitter", branch = "master", run = ":TSUpdate" },
-	{ src = "nvim-treesitter/nvim-treesitter", branch = "main" },
+	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main", build = ":TSUpdate" },
 	{ src = "https://github.com/windwp/nvim-ts-autotag" },
 
 	--- lsp
@@ -49,6 +49,9 @@ vim.pack.add({
 	{ src = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim" },
 	{ src = "https://github.com/antosha417/nvim-lsp-file-operations" },
 	{ src = "https://github.com/j-hui/fidget.nvim" },
+
+	---ai autocomplete
+	{ src = "https://github.com/monkoose/neocodeium" },
 
 	--- autocomplete
 	{ src = "https://github.com/hrsh7th/nvim-cmp" },
@@ -82,6 +85,9 @@ require("plugins.bufferline")
 require("plugins.indent-blankline")
 require("plugins.todo-comments")
 require("plugins.themes")
+require("plugins.neocodeium")
+
+require("commands")
 
 require("nvim-surround").setup()
 require("which-key").setup()

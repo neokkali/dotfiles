@@ -5,8 +5,6 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
 local function my_on_attach(bufnr)
-	local api = require("nvim-tree.api")
-
 	local function opts(desc)
 		return { desc = "nvim-tree: " .. desc, buffer = bufnr, noremap = true, silent = true, nowait = true }
 	end
@@ -25,31 +23,48 @@ nvimtree.setup({
 	renderer = {
 		indent_markers = { enable = true },
 		icons = {
+			web_devicons = {
+				file = {
+					enable = true,
+					color = true,
+				},
+				folder = {
+					enable = false, -- Disable devicons for folders to use the custom VS Code layout below
+				},
+			},
 			glyphs = {
-				folder = { arrow_closed = "", arrow_open = "" },
+				default = "",
+				symlink = "",
+				bookmark = "  ",
+				modified = "●",
+				folder = {
+					arrow_closed = "", -- VS Code style chevron right
+					arrow_open = "", -- VS Code style chevron down
+					default = "",
+					open = "",
+					empty = "",
+					empty_open = "",
+					symlink = "",
+					symlink_open = "",
+				},
+				git = {
+					unstaged = "✗",
+					staged = "✓",
+					unmerged = "",
+					renamed = "➜",
+					untracked = "★",
+					deleted = "",
+					ignored = "◌",
+				},
 			},
 		},
 	},
 	actions = {
-		open_file = { window_picker = { enable = true }, quit_on_open = true },
+		open_file = { window_picker = { enable = true }, quit_on_open = false },
 	},
 	filters = { custom = { ".DS_Store" } },
 	git = { enable = false, ignore = false },
 })
-
--- require("nvim-tree").setup({
---   git = {
---     enable = true, -- Leaves background processing on
---   },
---   renderer = {
---     highlight_git = false, -- Disables filename color changes
---     icons = {
---       show = {
---         git = false, -- Hides the git icons (e.g., [✗], [✓], [★])
---       },
---     },
---   },
--- })
 
 vim.keymap.set("n", "<leader>ee", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle file explorer" })
 vim.keymap.set("n", "<leader>ef", "<cmd>NvimTreeFindFileToggle<CR>", { desc = "Toggle file explorer on current file" })

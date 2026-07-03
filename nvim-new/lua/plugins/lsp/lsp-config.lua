@@ -51,7 +51,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set("n", "K", vim.lsp.buf.hover, opts) -- show documentation for what is under cursor
 
 		opts.desc = "Restart LSP"
-		vim.keymap.set("n", "<leader>rs", ":LspRestart<CR>", opts) -- mapping to restart lsp if necessary
+		vim.keymap.set("n", "<leader>rs", ":lsp restart<CR>", opts) -- mapping to restart lsp if necessary
 	end,
 })
 
@@ -67,7 +67,6 @@ vim.diagnostic.config({
 		},
 	},
 	virtual_text = false, -- تعطيل النصوص الافتراضية بجانب السطر
-	signs = false, -- تعطيل العلامات الجانبية
 	underline = true, -- إبقاء التسطير (اختياري)
 	update_in_insert = false,
 	severity_sort = true,
@@ -238,29 +237,14 @@ mason_lspconfig.setup({
 				},
 			})
 		end,
-		-- ["lua_ls"] = function()
-		-- 	-- configure lua server (with special settings)
-		-- 	lspconfig["lua_ls"].setup({
-		-- 		capabilities = capabilities,
-		-- 		settings = {
-		-- 			Lua = {
-		-- 				-- make the language server recognize "vim" global
-		-- 				diagnostics = {
-		-- 					globals = { "vim" },
-		-- 				},
-		-- 				-- BUG: If any error this the cause
-		-- 				workspace = {
-		-- 					-- Make the server aware of Neovim runtime files
-		-- 					library = vim.api.nvim_get_runtime_file("", true),
-		-- 				},
-		-- 				completion = {
-		-- 					callSnippet = "Replace",
-		-- 				},
-		--
-		-- 				hint = { enable = true },
-		-- 			},
-		-- 		},
-		-- 	})
-		-- end,
+		["tailwindcss"] = function()
+			lspconfig["tailwindcss"].setup({
+				capabilities = capabilities,
+				-- on_attach = function(client, bufnr)
+				-- 	-- Disable document color
+				-- 	client.server_capabilities.documentColorProvider = false
+				-- end,
+			})
+		end,
 	},
 })
