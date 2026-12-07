@@ -1,56 +1,45 @@
-return {
-	"williamboman/mason.nvim",
-	dependencies = {
-		"williamboman/mason-lspconfig.nvim",
-		"WhoIsSethDaniel/mason-tool-installer.nvim",
+local mason = require("mason")
+local mason_lspconfig = require("mason-lspconfig")
+local mason_tool_installer = require("mason-tool-installer")
+
+mason.setup({
+	ui = {
+		icons = {
+			package_installed = "✓",
+			package_pending = "➜",
+			package_uninstalled = "✗",
+		},
 	},
-	config = function()
-		-- import mason
-		local mason = require("mason")
+})
 
-		-- import mason-lspconfig
-		local mason_lspconfig = require("mason-lspconfig")
+mason_lspconfig.setup({
+	-- قائمة السيرفرات التي سيقوم ماسون بتثبيتها
+	ensure_installed = {
+		"ts_ls",
+		"html",
+		"cssls",
+		"tailwindcss",
+		"svelte",
+		"lua_ls",
+		"graphql",
+		"emmet_language_server", -- توحيد الاسم هنا للاستقرار
+		"prismals",
+		"pyright",
+		-- "eslint",
+		"gopls",
+	},
+})
 
-		local mason_tool_installer = require("mason-tool-installer")
-
-		-- enable mason and configure icons
-		mason.setup({
-			ui = {
-				icons = {
-					package_installed = "✓",
-					package_pending = "➜",
-					package_uninstalled = "✗",
-				},
-			},
-		})
-
-		mason_lspconfig.setup({
-			-- list of servers for mason to install
-			ensure_installed = {
-				"ts_ls",
-				"html",
-				"cssls",
-				"tailwindcss",
-				"svelte",
-				"lua_ls",
-				"graphql",
-				"emmet_ls",
-				"prismals",
-				"pyright",
-				"eslint",
-			},
-		})
-
-		mason_tool_installer.setup({
-			ensure_installed = {
-				"prettier", -- prettier formatter
-				"stylua", -- lua formatter
-				"isort", -- python formatter
-				-- "black", -- python formatter
-				"flake8",
-				"pylint",
-				"eslint_d",
-			},
-		})
-	end,
-}
+mason_tool_installer.setup({
+	ensure_installed = {
+		"prettierd",
+		"stylua",
+		"eslint_d",
+		"gofumpt",
+		"goimports",
+		"emmet-language-server",
+		"pyright",
+		"ruff",
+		"isort",
+	},
+})
