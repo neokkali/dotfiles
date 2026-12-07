@@ -1,0 +1,168 @@
+workspace "1" {}
+workspace "2" {}
+workspace "3" {}
+
+// blur {
+//     // off
+//     passes 3
+//     offset 3.0
+//     noise 0.02
+//     saturation 2.5
+// }
+
+// layer-rule {
+//     match namespace="^launcher$"
+//
+//     background-effect {
+//         blur true
+//         xray true
+//     }
+// }
+//
+window-rule {
+    match app-id="^kitty$"
+    match app-id="^Alacritty$"
+    // match app-id="^Alacritty$"
+    // match app-id=r#"^org\.gnome\.Nautilus$"#
+    // match app-id=r#"org.quickshell$"#
+    // match namespace="^launcher$"
+    // match app-id="^org\.gnome\.Nautilus$"
+    // match app-id=r#"^org\.gnome\.Nautilus$"#
+
+    // open-maximized-to-edges true
+    // open-fullscreen true
+    // match is-active=true
+    // match is-focused=false
+    // match is-active-in-column=true
+    // match is-floating=true
+    // match is-window-cast-target=true
+    // match is-urgent=true
+    // match at-startup=true
+    default-floating-position x=20 y=20 relative-to="top-right"
+    background-effect {
+        blur true
+        xray true
+    }
+}
+
+
+
+
+// window-rule {
+//     // match app-id="^org\.gnome\.Nautilus$"
+//     match app-id=r#"^org\.gnome\.Nautilus$"#
+//
+//     background-effect {
+//         blur true
+//         xray true
+//     }
+//
+//     opacity 0.85
+// }
+
+window-rule  {
+    open-focused true
+    // clip-to-geometry true
+    // tiled-state true
+    // geometry-corner-radius 10
+    // draw-border-with-background false
+}
+
+window-rule  {
+    match app-id="google-chrome"
+    open-on-workspace "1"
+    default-column-width { proportion 0.33333; }
+    // open-maximized true
+}
+
+
+window-rule  {
+    match app-id="brave-browser"
+    match app-id="one.ablaze.floorp"
+    match app-id="org.mozilla.firefox"
+    open-on-workspace "2"
+    open-maximized true
+    // open-maximized-to-edges true
+}
+
+window-rule  {
+    match app-id="brave-browser"
+}
+
+window-rule  {
+    match app-id="zen"
+    open-on-workspace "3"
+    open-maximized true
+}
+
+window-rule  {
+    match app-id="mpv"
+    // match app-id="org.remmina.Remmina"
+    open-on-workspace "4"
+    open-maximized true
+}
+
+// Window rules let you adjust behavior for individual windows.
+// Find more information on the wiki:
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Window-Rules
+// Work around WezTerm's initial configure bug
+// by setting an empty default-column-width.
+window-rule {
+    // This regular expression is intentionally made as specific as possible,
+    // since this is the default config, and we want no false positives.
+    // You can get away with just app-id="wezterm" if you want.
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+}
+window-rule {
+    match app-id=r#"^org\.gnome\."#
+    draw-border-with-background false
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+window-rule {
+    match app-id=r#"^gnome-control-center$"#
+    match app-id=r#"^pavucontrol$"#
+    match app-id=r#"^nm-connection-editor$"#
+    default-column-width { proportion 0.5; }
+    open-floating false
+}
+window-rule {
+    match app-id=r#"^gnome-calculator$"#
+    match app-id=r#"^galculator$"#
+    match app-id=r#"^blueman-manager$"#
+    // match app-id=r#"^org\.gnome\.Nautilus$"#
+    match app-id=r#"^xdg-desktop-portal$"#
+    open-floating true
+}
+window-rule {
+    match app-id=r#"^steam$"# title=r#"^notificationtoasts_\d+_desktop$"#
+    default-floating-position x=10 y=10 relative-to="bottom-right"
+    open-focused false
+}
+window-rule {
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    match app-id="Alacritty"
+    match app-id="zen"
+    match app-id="com.mitchellh.ghostty"
+    match app-id="kitty"
+    draw-border-with-background false
+}
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    match app-id="zoom"
+    open-floating true
+}
+// Open dms windows as floating by default
+window-rule {
+    match app-id=r#"org.quickshell$"#
+    open-floating true
+
+    background-effect {
+        blur true
+    }
+}
+
+debug {
+    honor-xdg-activation-with-invalid-serial
+}
